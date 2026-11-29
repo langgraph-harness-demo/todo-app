@@ -7,6 +7,12 @@ todosRouter.get('/', (req, res) => {
   res.json(listTodos());
 });
 
+todosRouter.get('/due-today', (req, res) => {
+  const now = new Date();
+  const dueToday = listTodos().filter((t) => new Date(t.dueDate) <= now);
+  res.json(dueToday);
+});
+
 todosRouter.post('/', (req, res) => {
   const { title, dueDate } = req.body;
   if (!title || !dueDate) {
