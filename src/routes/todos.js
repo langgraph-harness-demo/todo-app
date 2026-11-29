@@ -4,7 +4,11 @@ import { listTodos, addTodo, setDone, removeTodo } from '../db.js';
 export const todosRouter = Router();
 
 todosRouter.get('/', (req, res) => {
-  res.json(listTodos());
+  const all = listTodos();
+  res.json({
+    todos: all,
+    completedCount: all.filter((t) => t.done).length,
+  });
 });
 
 todosRouter.post('/', (req, res) => {
